@@ -1,0 +1,26 @@
+==============================================================================
+TASK f571b345: Harbor's elderly patients who live alone look safer than elsewhere. Is that real, and should Harbor get its own model?
+==============================================================================
+planner: scripted    policy: Lakeshore Consortium Analytics Agent Policy v1.2    approval mode: ask
+
+step 1  PLAN   compare_members(member_a="Harbor Children's and Adults", member_b="Lakeshore General")
+        POLICY allowed: on allow list; call 1 of 12
+        RESULT {"member_a": {"name": "Harbor Children's and Adults", "rows": 700, "outcome_rate": 0.39}, "member_b": {"nam...
+
+step 2  PLAN   rank_drivers(member="Harbor Children's and Adults", top_k=5)
+        POLICY allowed: on allow list; call 2 of 12
+        RESULT {"member": "Harbor Children's and Adults", "rows": 700, "drivers": [{"feature": "prior_admissions_12m", "co...
+
+step 3  PLAN   feature_sign_by_member(feature="lives_alone")
+        POLICY allowed: on allow list; call 3 of 12
+        RESULT {"feature": "lives_alone", "by_member": [{"member": "Lakeshore General", "rows": 2600, "correlation": 0.107...
+
+step 4  PLAN   calibration_check(member="Harbor Children's and Adults", feature="lives_alone")
+        POLICY allowed: on allow list; call 4 of 12
+        RESULT {"member": "Harbor Children's and Adults", "all": {"rows": 400, "predicted_rate": 0.384, "actual_rate": 0.3...
+
+FINAL
+------------------------------------------------------------------------------
+Harbor Children's and Adults rate 0.39 vs Lakeshore General 0.364; largest feature difference discharged_to_facility (-0.07 sd). A rate gap with small feature differences points to a base-rate (label) difference; large feature differences point to a different population. Drivers at Harbor Children's and Adults: prior_admissions_12m (+0.24), comorbidity_index (+0.22), length_of_stay_days (+0.14). lives_alone: Harbor Children's and Adults correlation -0.042 versus +0.101 for the rest (3.5 standard errors): a concept difference. Calibration at Harbor Children's and Adults on the neutral set: all predicted 0.384 actual 0.398 (-1.4 pp, 400 rows); lives_alone=1 predicted 0.477 actual 0.31 (+16.7 pp, 129 rows); lives_alone=0 predicted 0.34 actual 0.439 (-9.9 pp, 271 rows).
+
+audit: events for task f571b345 appended to artifacts/agent_audit_log.jsonl

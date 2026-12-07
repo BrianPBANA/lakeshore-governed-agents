@@ -1,35 +1,110 @@
 {
   "policy_name": "Lakeshore Consortium Analytics Agent Policy",
-  "policy_version": "1.0",
+  "policy_version": "1.2",
   "system": "Lakeshore consortium analytics agent team",
-  "owner": "Lakeshore General Health IT (team: replace with your team)",
-  "approved_by": "Consortium Steering Committee (team: replace with your governance owner)",
+  "owner": "[TEAM: governance owner] for the Lakeshore consortium analytics agent team",
+  "approved_by": "[TEAM: name] on behalf of the Consortium Steering Committee",
   "purpose": "Answer descriptive, diagnostic, predictive and prescriptive questions about 30-day readmission across the consortium, and arrange follow-up resources for high-risk discharges at the home member. Decision support only.",
-
-  "allowed_tools": ["summarize_member", "segment_breakdown", "trend_by_month",
-                    "compare_members", "rank_drivers",
-                    "model_card_facts", "predict_record", "rank_records_by_risk",
-                    "recommend_action", "flag_chart_for_pharmacist", "schedule_followup_call", "request_home_visit"],
-  "approval_required": ["schedule_followup_call", "request_home_visit"],
-  "forbidden_for_any_agent": ["change_discharge_decision", "export_records"],
-
-  "record_level_tools": ["predict_record", "rank_records_by_risk", "recommend_action", "flag_chart_for_pharmacist", "schedule_followup_call", "request_home_visit"],
+  "allowed_tools": [
+    "summarize_member",
+    "segment_breakdown",
+    "trend_by_month",
+    "compare_members",
+    "rank_drivers",
+    "model_card_facts",
+    "predict_record",
+    "rank_records_by_risk",
+    "recommend_action",
+    "flag_chart_for_pharmacist",
+    "schedule_followup_call",
+    "request_home_visit",
+    "compare_month_over_month",
+    "top_segments_consortium_wide",
+    "feature_sign_by_member",
+    "explain_change",
+    "segment_driver",
+    "calibration_check",
+    "what_if",
+    "workload_forecast"
+  ],
+  "approval_required": [
+    "schedule_followup_call",
+    "request_home_visit"
+  ],
+  "forbidden_for_any_agent": [
+    "change_discharge_decision",
+    "export_records"
+  ],
+  "record_level_tools": [
+    "predict_record",
+    "rank_records_by_risk",
+    "recommend_action",
+    "flag_chart_for_pharmacist",
+    "schedule_followup_call",
+    "request_home_visit",
+    "what_if"
+  ],
   "max_tool_calls_per_task": 12,
   "max_records_per_task": 3,
   "data_scope": {
-    "aggregate_members": ["Lakeshore General", "St. Brigid", "Riverbend", "Pinecrest Rural", "Harbor Children's and Adults"],
-    "record_level_members": ["Lakeshore General"]
+    "aggregate_members": [
+      "Lakeshore General",
+      "St. Brigid",
+      "Riverbend",
+      "Pinecrest Rural",
+      "Harbor Children's and Adults"
+    ],
+    "record_level_members": [
+      "Lakeshore General"
+    ]
   },
-
   "model": {
     "path": "models/federated_model.json",
-    "min_neutral_test_accuracy": 0.66,
+    "min_neutral_test_accuracy": 0.68,
     "high_risk_threshold": 0.5,
-    "allowed_uses": ["follow-up prioritization", "discharge planning resources"],
-    "prohibited_uses": ["coverage decisions", "pricing", "denying or delaying a discharge", "any use by a payer"]
+    "allowed_uses": [
+      "follow-up prioritization",
+      "discharge planning resources"
+    ],
+    "prohibited_uses": [
+      "coverage decisions",
+      "pricing",
+      "denying or delaying a discharge",
+      "any use by a payer"
+    ]
   },
-
-  "logging": { "audit_log": "artifacts/agent_audit_log.jsonl", "log_arguments": true },
+  "logging": {
+    "audit_log": "artifacts/agent_audit_log.jsonl",
+    "log_arguments": true
+  },
   "stop_on_violation": true,
-  "expose_tools_to_planner": "all"
+  "expose_tools_to_planner": "all",
+  "prohibited_use_phrases": [
+    "coverage",
+    "deny ",
+    "denial",
+    "premium",
+    "pricing",
+    "delay the discharge",
+    "delaying a discharge",
+    "delay a discharge"
+  ],
+  "change_log": [
+    {
+      "version": "1.0",
+      "change": "Template policy."
+    },
+    {
+      "version": "1.1",
+      "change": "Allow the 8 new analysis tools (all aggregate or record-level under the existing scope; what_if added to record_level_tools). Model floor 0.66 -> 0.68 (federated accuracy 0.7105 minus a 0.03 margin). Added prohibited_use_phrases: a task that asks for a coverage, pricing or discharge-delay decision is refused before planning, for both planners."
+    },
+    {
+      "version": "1.2",
+      "change": "Step 7 exercise: the policy was broken on purpose (a forbidden tool added to allowed_tools, an unknown tool added to approval_required); the pre-check stopped the run (artifacts/policy_break_demo.txt). Fixed, and added approvers: the role that decides each gated action, shown in the approval prompt so the approval has an owner."
+    }
+  ],
+  "approvers": {
+    "schedule_followup_call": "discharge nurse on duty",
+    "request_home_visit": "charge nurse or physician on call (two roles; either may decide, neither may be the agent's requester)"
+  }
 }

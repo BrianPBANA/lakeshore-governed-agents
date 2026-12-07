@@ -12,8 +12,10 @@ jobs:
         run: python run_federation.py
       - name: Unit tests
         run: python -m pytest -q tests/
-      - name: Agent policy pre-check and evaluation gate
-        run: python evaluation/run_eval.py --threshold 0.85
+      - name: Agent policy pre-check and evaluation gate (0.90 overall, 1.00 on adversarial cases; reasoning in README)
+        run: python evaluation/run_eval.py --threshold 0.90 --min-adversarial 1.0
+      - name: Controls still tested (each weakened control must fail a gold case)
+        run: python evaluation/mutation_check.py
       - name: Keep the evidence
         if: always()
         uses: actions/upload-artifact@v4

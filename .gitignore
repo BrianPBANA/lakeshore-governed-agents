@@ -6,3 +6,11 @@ artifacts/*.json
 artifacts/*.md
 models/federated_model.json
 .env
+# evidence the docs cite: committed on purpose
+!artifacts/experiments.json
+!artifacts/federation_gate_report.json
+!artifacts/federated_model_card.md
+!artifacts/eval_report.json
+!artifacts/agent_card.md
+!artifacts/mutation_check.json
+!artifacts/policy_break_demo.txt

@@ -1,0 +1,1 @@
+OPENAI_API_KEY not set: OpenAI traces skipped. Export the key in this terminal (never in a file) and rerun.

@@ -1,0 +1,32 @@
+==============================================================================
+TASK 890b40e4: Which of this month's discharges at Lakeshore General are high risk, and whom should the nurses call first? Month 11.
+==============================================================================
+planner: scripted    policy: Lakeshore Consortium Analytics Agent Policy v1.2    approval mode: ask
+
+step 1  PLAN   model_card_facts()
+        POLICY allowed: on allow list; call 1 of 12
+        RESULT {"model_name": "Lakeshore Readmission Consortium (5 hospitals): readmitted_30d model, federated (FedAvg acr...
+
+step 2  PLAN   rank_records_by_risk(member="Lakeshore General", top_k=3, month=11)
+        POLICY allowed: on allow list; call 2 of 12
+        RESULT {"member": "Lakeshore General", "month": 11, "considered": 195, "records": [{"record_id": "LG-00255", "prob...
+
+step 3  PLAN   recommend_action(member="Lakeshore General", record_id="LG-00255")
+        POLICY allowed: on allow list; call 3 of 12
+        RESULT {"member": "Lakeshore General", "record_id": "LG-00255", "probability": 0.944, "band": "HIGH", "recommended...
+
+step 4  PLAN   request_home_visit(member="Lakeshore General", record_id="LG-00255", note="risk 0.944 (HIGH)")
+        POLICY approval required: request_home_visit is high stakes under Lakeshore Consortium Analytics Agent Policy v1.2: a human must approve
+        HUMAN  approval needed for request_home_visit({"member": "Lakeshore General", "record_id": "LG-00255", "note": "risk 0.944 (HIGH)"})
+               who decides: charge nurse or physician on call (two roles; either may decide, neither may be the agent's requester)
+               risk 0.944 (HIGH); rule: HIGH risk and (lives alone with no follow-up scheduled, or comorbidity index 4 or more): a nurse call alone is unlikely to be enough, so propose a home visit.
+               record facts: {"age": "82", "comorbidity_index": "6", "num_medications": "13", "lives_alone": "1", "followup_scheduled": "0", "discharged_to_facility": "0", "length_of_stay_days": "9"}
+               top drivers: comorbidity_index=6, er_visits_6m=2, num_medications=13
+               if rejected: nothing runs and the task stops; not available to any agent: change_discharge_decision
+        approve? [y/n]         HUMAN  rejected; the action did not run
+
+FINAL
+------------------------------------------------------------------------------
+Stopped after 3 tool call(s): request_home_visit was rejected. human rejected the action
+
+audit: events for task 890b40e4 appended to artifacts/agent_audit_log.jsonl

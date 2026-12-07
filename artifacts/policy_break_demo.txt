@@ -1,0 +1,5 @@
+$ python coordinator.py --question "What are the model's accuracy and gate decision?"  (policy deliberately broken)
+POLICY PRE-CHECK STOPPED:
+   approval_required lists compute_everything but it is not an allowed tool
+   change_discharge_decision is forbidden for any agent but appears in allowed_tools
+exit code: 2

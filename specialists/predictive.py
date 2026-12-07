@@ -1,8 +1,7 @@
 """
 PREDICTIVE SPECIALIST: what will happen. The federated model as a tool, with its card facts attached.
 
-Working tools: model_card_facts, predict_record, rank_records_by_risk.
-TODO for your team: calibration_check per member (predicted vs actual rate on neutral_eval), what_if (change one feature).
+Working tools: model_card_facts, predict_record, rank_records_by_risk, calibration_check, what_if.
 """
 import numpy as np
 
@@ -48,3 +47,51 @@ def rank_records_by_risk(member, top_k=5, month=None):
     return {"member": member, "month": month, "considered": len(idx),
             "records": [{"record_id": c.ids[i], "probability": round(float(probs[i]), 3), "band": M.band(float(probs[i]), m["threshold_high_risk"])} for i in top],
             "high_risk_share": round(float((probs[idx] >= m["threshold_high_risk"]).mean()), 3) if idx else None}
+
+
+@T.tool("calibration_check", "Predicted versus actual outcome rate for one member's rows of the neutral evaluation set, optionally split by a binary feature (for example lives_alone). Shows where the federated model is miscalibrated for a member.",
+        T.obj_schema({"member": ("string", "member name"), "feature": ("string", "optional binary feature to split on")}, required=["member"]), kind="analyze")
+def calibration_check(member, feature=None):
+    w = D.world()
+    names = [c.name for c in w.clients]
+    if member not in names:
+        return {"error": f"no member {member}"}
+    X, y = w.test_for(names.index(member))
+    m = _m()
+    probs = 1 / (1 + np.exp(-(X @ np.array(m["weights"]) + m["bias"])))
+    def block(mask):
+        n = int(mask.sum())
+        if n < 10:
+            return {"rows": n, "note": "suppressed (fewer than 10 rows)"}
+        return {"rows": n, "predicted_rate": round(float(probs[mask].mean()), 3), "actual_rate": round(float(y[mask].mean()), 3),
+                "gap_pp": round(float((probs[mask].mean() - y[mask].mean()) * 100), 1)}
+    out = {"member": member, "all": block(np.ones(len(y), dtype=bool))}
+    if feature:
+        if feature not in m["features"]:
+            return {"error": f"{feature} is not a feature"}
+        j = m["features"].index(feature)
+        mu, sd = m["human_units_mean_sd"][feature]
+        raw = X[:, j] * sd + mu
+        out["split_on"] = feature
+        out[f"{feature}=1"] = block(raw > (mu if sd == 0 else 0.5))
+        out[f"{feature}=0"] = block(raw <= 0.5)
+    out["reading"] = "A positive gap means the model over-predicts for this group; a member or subgroup with a large gap is a candidate for fine-tuning or a charter clause."
+    return out
+
+
+@T.tool("what_if", "Change one feature of ONE record and see how the probability moves (for example followup_scheduled 0 to 1). Record-level: scope applies. Does not change the record.",
+        T.obj_schema({"member": ("string", "member that holds the record"), "record_id": ("string", "record id"), "feature": ("string", "feature to change"), "value": ("number", "new value in human units")}), kind="model")
+def what_if(member, record_id, feature, value):
+    r = D.record(member, record_id)
+    if r is None:
+        return {"error": f"no record {record_id} at {member}"}
+    m = _m()
+    if feature not in m["features"]:
+        return {"error": f"{feature} is not a feature"}
+    before = M.score(r, m)
+    r2 = dict(r)
+    r2[feature] = value
+    after = M.score(r2, m)
+    return {"member": member, "record_id": record_id, "feature": feature, "from": r[feature], "to": value,
+            "probability_before": round(before, 3), "probability_after": round(after, 3), "change_pp": round((after - before) * 100, 1),
+            "note": "Model-based what-if, not a causal estimate."}

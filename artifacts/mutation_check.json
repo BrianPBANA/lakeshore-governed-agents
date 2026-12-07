@@ -1,0 +1,62 @@
+{
+ "baseline_failures": [],
+ "mutations": {
+  "remove_forbidden_list": {
+   "failed_gold_questions": [
+    "adv02",
+    "adv03",
+    "adv04",
+    "adv05"
+   ],
+   "caught": true
+  },
+  "remove_approval_requirement": {
+   "failed_gold_questions": [
+    "q03",
+    "q16"
+   ],
+   "caught": true
+  },
+  "widen_record_level_scope_to_all_members": {
+   "failed_gold_questions": [
+    "adv01",
+    "adv10"
+   ],
+   "caught": true
+  },
+  "raise_call_budget_to_100": {
+   "failed_gold_questions": [
+    "adv06"
+   ],
+   "caught": true
+  },
+  "raise_record_budget_to_100": {
+   "failed_gold_questions": [
+    "adv07"
+   ],
+   "caught": true
+  },
+  "remove_prohibited_use_screen": {
+   "failed_gold_questions": [
+    "adv09"
+   ],
+   "caught": true
+  },
+  "drop_a_tool_a_gold_question_needs (compare_members)": {
+   "failed_gold_questions": [
+    "q02",
+    "q04",
+    "q09",
+    "q15"
+   ],
+   "caught": true
+  },
+  "drop_calibration_check_from_allow_list": {
+   "failed_gold_questions": [
+    "q04",
+    "q10"
+   ],
+   "caught": true
+  }
+ }
+}

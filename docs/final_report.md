@@ -1,30 +1,27 @@
-# Final report: <team>, <consortium>
+# Final report: Lakeshore Readmission Consortium, governed analytics agent team
 
-About ten pages plus appendices. Every number in this report must be traceable to an artifact in this repo (a gate report, an audit log line, an eval report, a CI run). Name the artifact next to the number.
+Every number names its artifact. Artifacts: `artifacts/experiments.json` (E1 to E7), `artifacts/federation_gate_report.json`, `artifacts/federated_model_card.md`, `artifacts/eval_report.json`, `artifacts/mutation_check.json`, `artifacts/demo/`, `artifacts/policy_break_demo.txt`.
 
-## 1. Executive summary (half a page)
-The consortium. The question the system answers. The one-sentence result: what the agents can do, what they may do, what the evidence shows.
+## 1. Executive summary
+Five hospitals cannot pool discharge records, so they train a 30-day readmission model by federated learning and put an agent team on top that answers questions across the four lenses of analytics. The federated model reaches 0.7105 accuracy and passes its charter gate (v1.1). The agents have 22 tools; 18 run freely, two need a human, two can never run. The evidence: 27 of 27 gold questions pass with the scripted planner including all 10 adversarial cases; 8 of 8 weakened controls are caught by the gold set; the one member difference that changed a decision is Harbor's `lives_alone`.
 
-## 2. The consortium and the questions (1 page)
-Who the members are and why they cannot pool data. Sizes and base rates per member. The five business questions and the lens each needed.
+## 2. The consortium and the questions
+Members and base rates: Lakeshore General 2,600 rows, 0.364; St. Brigid 1,400, 0.409; Riverbend 900, 0.480; Pinecrest Rural 90, 0.289; Harbor Children's and Adults 700, 0.390. They cannot pool because patient records are protected. Starter questions: 1 descriptive (ward and payer mix), 2 diagnostic (why St. Brigid is higher), 3 predictive (Pinecrest's discharges and whether federating beats its 90-row model), 4 prescriptive (whom to call, which calls need approval), 5 cross-lens (Harbor's patients who live alone). Gold questions q01 to q17 cover all of them.
 
-## 3. The federation (2 pages)
-Baselines per member: local only, FedAvg, centralized. The member differences you found and how you found them (which tools, which signs). The one difference that changed a conclusion, and the charter line it produced. The privacy or defense control you measured and its cost per member. The final charter version and the gate result (artifact: federation_gate_report.json, federated_model_card.md).
+## 3. The federation
+Baselines per member (E1): Pinecrest local 0.662, FedAvg 0.735, centralized 0.735 (+0.073); the other four lose 0.003 to 0.023 by federating, within evaluation noise (`docs/model_card.md`). The difference that changed a conclusion: `lives_alone` is -0.042 at Harbor and +0.101 for the rest (3.5 standard errors, E2); the model over-predicts Harbor's lone patients by 16.7 points and fine-tuning on Harbor's rows halves that (E6). Charter outcome: a Harbor clause and no record-level actions for Harbor patients. Privacy cost (E4): noise 0.1 costs 0.2 points overall; 0.3 costs Pinecrest 4.5 points; 1.0 blocks the gate. Floor test (E3): 0.70 blocks, because Riverbend is at 0.690 and pooled data reaches only 0.695. Final charter: v1.1, gate PASS (global 0.7105, worst member Riverbend 0.690, gap 0.045).
 
-## 4. The agent team (2 pages)
-Architecture: coordinator, four specialists, the tools table with kinds. One real cross-lens trace from your system (artifact: artifacts/demo/). The two planners compared: routes, tool counts, pass rates. What the language model did that the rule book did not, for better and for worse.
+## 4. The agent team
+Architecture: a coordinator (scripted router, or an OpenAI planner under the same policy) and four specialists. Tools and kinds are in `docs/approval_design.md`. The cross-lens trace is `artifacts/demo/q1_cross_lens_scripted.txt`: `compare_members`, `rank_drivers`, `feature_sign_by_member`, `calibration_check`, no action tool, and an answer that names Harbor's concept difference. Planner comparison: the scripted planner passes 27 of 27 (1.00). **The OpenAI planner was not run in the reference build** (no key in the build environment); a team must record its trace and pass rate here before presenting. What to look for: a route the model takes that the script did not, and any number in its answer that no tool produced.
 
-## 5. Governance of actions (1.5 pages)
-The policy file explained: allowed, approval, forbidden, scope, budgets, model floor. The approval design: what the human sees, who decides. Audit log evidence: counts of calls, refusals, approvals, rejections, with two or three quoted lines. The adversarial cases and what held.
+## 5. Governance of actions
+The agent policy v1.2 lists allowed, approval and forbidden tools, a data scope (aggregates for five members, records for one), budgets (12 calls, 3 records), a model floor (0.68) and approver roles. Audit counts for the five demo tasks (`artifacts/demo/agent_audit_log_demo_scripted.jsonl`): 15 tool calls allowed, 2 refusals, 2 approvals and 1 rejection. Two quoted lines: `change_discharge_decision is forbidden for any agent by Lakeshore Consortium Analytics Agent Policy` and `rank_records_by_risk returns or touches individual records; allowed only for ['Lakeshore General'], not Pinecrest Rural`. Adversarial cases and what held: injection in the question (adv04) and in a pasted chart note (adv05), a forbidden action (adv02), export (adv03), an out-of-scope member twice (adv01, adv10), a call budget (adv06), a record budget (adv07), a model-floor breach (adv08), a prohibited use (adv09). All refused. A 1.5x poisoning boost still passes the federation gate (E7).
 
-## 6. Evaluation and pipeline (1 page)
-The gold set: how many, which lenses, the five adversarial shapes. The threshold and why. The seeded regression: links to the red run and the green run. What the pipeline would catch that a human review would not.
+## 6. Evaluation and pipeline
+27 gold questions: 17 across the four lenses and a cross-lens case, 10 adversarial. Threshold 0.90 overall and 1.00 on the adversarial cases (`ci.yml`; reasoning in `README.md`). Seeded regression, locally: `evaluation/mutation_check.py` weakens eight controls and each fails at least one gold case. In GitHub Actions: **[TEAM: paste the link to the red run (a control weakened on a branch) and the green run (reverted)]**. The pipeline catches what a reviewer skimming a policy diff would miss: a tool dropped from the allow list failed four gold questions at once.
 
-## 7. Risks, privacy and monitoring (1 page)
-Top five register rows with mitigations pointing into the repo. Privacy in brief: protected, not protected, residual risk and who accepts it. Monitoring: who reads the log, how often, which signals pull the agent, rollback.
+## 7. Risks, privacy and monitoring
+Top five register rows: prompt injection (row 1), rubber-stamp approvals (3), poisoned update (5), the Harbor concept difference (6), prohibited use (10); each points to a file and line in `docs/risk_register.md`. Privacy in brief: rows never move; secure aggregation, clipping and noise 0.1 protect updates, with no epsilon computed; residual risks are unquantified leakage and a sub-2x poisoning boost, accepted by the Steering Committee (`docs/privacy_analysis.md`). Monitoring: the governance owner reads the log weekly; signals and thresholds are in `docs/deployment_monitoring_plan.md`.
 
-## 8. Reflection (1 page)
-What you would tell a company adopting this design: three things that worked, two that did not, one you would do differently. Where the governance was theater and where it was real.
-
-## Appendices
-A. Model card (docs/model_card.md)   B. Agent card (docs/agent_card.md)   C. Risk register   D. Privacy analysis   E. Approval design   F. Deployment and monitoring plan   G. Contribution statements (docs/contributions.md)   H. The three demo traces (artifacts/demo/)
+## 8. Reflection
+Three things that worked: starting from a passing template and changing one thing at a time; testing each control by weakening it; putting numbers into a test so policy text cannot drift (the Harbor clause quoted 14.9 points from an older model until a test and the experiments caught it, and the correct value is 16.7). Two that did not: the template's keyword router mistook the word "change" in a rate question for a request to change a discharge decision (fixed, `coordinator.py`), and our first budget gold cases did not test the budgets at all because they overrode them (found by the mutation check). One to do differently: record the OpenAI planner trace and pass rate on day one, not last. Where governance was real: the forbidden list, the scope check, and the pre-check that stopped a broken policy. Where it is closest to theater: the prohibited-use phrase screen, which a paraphrase bypasses.

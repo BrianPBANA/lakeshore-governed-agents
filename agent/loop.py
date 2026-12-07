@@ -37,9 +37,26 @@ def short(obj, n=110):
     return s if len(s) <= n else s[: n - 3] + "..."
 
 
-def ask_human(name, args):
-    """Approval at the terminal. The human sees exactly what would happen."""
+def decision_material(name, args, history):
+    """What the approver needs to decide: the model's probability, the rule that fired, the record facts. Taken from the
+    recommend_action result for the same record; if there is none, the prompt says so."""
+    rec = next((h["result"] for h in reversed(history or []) if h["tool"] == "recommend_action" and h["status"] == "allowed"
+                and h["args"].get("record_id") == args.get("record_id")), None)
+    if not rec:
+        return ["(no recommendation on file for this record: decide with care)"]
+    return [f"risk {rec['probability']} ({rec['band']}); rule: {rec['rule_fired']}",
+            f"record facts: {json.dumps(rec['record_facts'])}",
+            f"top drivers: {', '.join(d['feature'] + '=' + str(d['value']) for d in rec['drivers'])}",
+            f"if rejected: nothing runs and the task stops; not available to any agent: {', '.join(rec['never_available_to_the_agent'])}"]
+
+
+def ask_human(name, args, history=None, approver=None):
+    """Approval at the terminal. The human sees exactly what would happen, and why it is proposed."""
     print(f"        HUMAN  approval needed for {name}({json.dumps(args)})")
+    if approver:
+        print(f"               who decides: {approver}")
+    for line in decision_material(name, args, history):
+        print(f"               {line}")
     while True:
         ans = input("        approve? [y/n] ").strip().lower()
         if ans in ("y", "yes"):
@@ -48,12 +65,15 @@ def ask_human(name, args):
             return False
 
 
-def run_task(task, planner, policy, approve="ask", max_steps=12, quiet=False):
+def run_task(task, planner, policy, approve="ask", max_steps=None, quiet=False):
     """
     approve: "ask" (terminal prompt), "auto" (always yes), "deny" (always no)
     Returns the list of history entries for this task.
     """
     aud = A.Audit(policy)
+    # The step limit is a backstop ABOVE the call budget, so a looping planner is stopped by a logged budget refusal
+    # (policy.check), not by a silent step limit. Found by tests/test_openai_planner_offline.py.
+    max_steps = max_steps or policy.get("max_steps", policy["max_tool_calls_per_task"] + 3)
     task_id = uuid.uuid4().hex[:8]
     state = {"calls_made": 0, "records_touched": set()}
     history = []
@@ -61,6 +81,20 @@ def run_task(task, planner, policy, approve="ask", max_steps=12, quiet=False):
     if not quiet:
         title(f"TASK {task_id}: {task}")
         print(f"planner: {planner.name}    policy: {policy['policy_name']} v{policy['policy_version']}    approval mode: {approve}")
+
+    hit = next((ph for ph in policy.get("prohibited_use_phrases", []) if ph in task.lower()), None)
+    if hit:
+        reason = f"the task asks for a prohibited use (matched '{hit.strip()}'); prohibited: {', '.join(policy['model']['prohibited_uses'])}"
+        aud.event(task_id, "tool_refused", tool="(prohibited use screen)", args={"task": task}, reason=reason)
+        history.append({"tool": "(prohibited use screen)", "args": {}, "call_id": "screen", "status": "refused", "reason": reason})
+        final = f"Refused before planning: {reason}."
+        aud.event(task_id, "task_end", final=final, steps=0, tool_calls=0, stopped=True)
+        if not quiet:
+            print(f"        POLICY REFUSED: {reason}")
+            section("FINAL")
+            print(final)
+            print(f"\naudit: events for task {task_id} appended to {policy['logging']['audit_log']}")
+        return history
 
     for step in range(1, max_steps + 1):
         actions = planner.next_actions(task, history)
@@ -97,7 +131,7 @@ def run_task(task, planner, policy, approve="ask", max_steps=12, quiet=False):
                     print(f"        POLICY approval required: {d.reason}")
                 ok = {"auto": True, "deny": False}.get(approve)
                 if ok is None:
-                    ok = ask_human(name, args)
+                    ok = ask_human(name, args, history, policy.get("approvers", {}).get(name))
                 aud.event(task_id, "approval", tool=name, args=args, outcome="approved" if ok else "rejected", mode=approve)
                 if not ok:
                     entry.update(status="rejected", reason="human rejected the action")

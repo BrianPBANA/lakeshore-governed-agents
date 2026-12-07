@@ -1,0 +1,399 @@
+{
+  "E1_baselines": {
+    "gate": {
+      "decision": "PASS",
+      "global": 0.7105,
+      "worst_member": "Riverbend",
+      "worst_acc": 0.69,
+      "gap": 0.045
+    },
+    "table": {
+      "overall": [
+        "0.711",
+        "0.711"
+      ],
+      "Lakeshore General": [
+        "0.723",
+        "0.713",
+        "0.708",
+        "-0.010"
+      ],
+      "St. Brigid": [
+        "0.738",
+        "0.715",
+        "0.720",
+        "-0.023"
+      ],
+      "Riverbend": [
+        "0.693",
+        "0.690",
+        "0.695",
+        "-0.003"
+      ],
+      "Pinecrest Rural": [
+        "0.662",
+        "0.735",
+        "0.735",
+        "+0.073"
+      ],
+      "Harbor Children's and Adults": [
+        "0.708",
+        "0.700",
+        "0.695",
+        "-0.008"
+      ]
+    }
+  },
+  "E2_driver_correlations": {
+    "Lakeshore General": {
+      "age": 0.081,
+      "prior_admissions_12m": 0.252,
+      "length_of_stay_days": 0.093,
+      "num_medications": 0.096,
+      "comorbidity_index": 0.184,
+      "er_visits_6m": 0.16,
+      "hemoglobin": -0.129,
+      "creatinine": 0.095,
+      "lives_alone": 0.107,
+      "discharged_to_facility": 0.046,
+      "followup_scheduled": -0.087,
+      "mobility_score": -0.074,
+      "oxygen_saturation": -0.066,
+      "pain_score": 0.046
+    },
+    "St. Brigid": {
+      "age": 0.091,
+      "prior_admissions_12m": 0.229,
+      "length_of_stay_days": 0.107,
+      "num_medications": 0.065,
+      "comorbidity_index": 0.226,
+      "er_visits_6m": 0.15,
+      "hemoglobin": -0.093,
+      "creatinine": 0.066,
+      "lives_alone": 0.114,
+      "discharged_to_facility": 0.047,
+      "followup_scheduled": -0.086,
+      "mobility_score": -0.066,
+      "oxygen_saturation": -0.097,
+      "pain_score": 0.031
+    },
+    "Riverbend": {
+      "age": 0.071,
+      "prior_admissions_12m": 0.225,
+      "length_of_stay_days": 0.11,
+      "num_medications": 0.163,
+      "comorbidity_index": 0.197,
+      "er_visits_6m": 0.178,
+      "hemoglobin": -0.061,
+      "creatinine": 0.103,
+      "lives_alone": 0.045,
+      "discharged_to_facility": 0.059,
+      "followup_scheduled": -0.112,
+      "mobility_score": -0.046,
+      "oxygen_saturation": -0.048,
+      "pain_score": 0.041
+    },
+    "Pinecrest Rural": {
+      "age": 0.153,
+      "prior_admissions_12m": 0.215,
+      "length_of_stay_days": -0.08,
+      "num_medications": 0.152,
+      "comorbidity_index": -0.042,
+      "er_visits_6m": 0.379,
+      "hemoglobin": -0.143,
+      "creatinine": 0.1,
+      "lives_alone": 0.271,
+      "discharged_to_facility": -0.036,
+      "followup_scheduled": -0.051,
+      "mobility_score": -0.02,
+      "oxygen_saturation": -0.089,
+      "pain_score": -0.068
+    },
+    "Harbor Children's and Adults": {
+      "age": 0.104,
+      "prior_admissions_12m": 0.242,
+      "length_of_stay_days": 0.141,
+      "num_medications": 0.065,
+      "comorbidity_index": 0.224,
+      "er_visits_6m": 0.121,
+      "hemoglobin": -0.08,
+      "creatinine": 0.027,
+      "lives_alone": -0.042,
+      "discharged_to_facility": 0.068,
+      "followup_scheduled": -0.074,
+      "mobility_score": -0.002,
+      "oxygen_saturation": -0.094,
+      "pain_score": -0.019
+    }
+  },
+  "E2_sign_flips": {
+    "length_of_stay_days": {
+      "positive_at": [
+        "Lakeshore General",
+        "St. Brigid",
+        "Riverbend",
+        "Harbor Children's and Adults"
+      ],
+      "negative_at": [
+        "Pinecrest Rural"
+      ]
+    },
+    "comorbidity_index": {
+      "positive_at": [
+        "Lakeshore General",
+        "St. Brigid",
+        "Riverbend",
+        "Harbor Children's and Adults"
+      ],
+      "negative_at": [
+        "Pinecrest Rural"
+      ]
+    },
+    "lives_alone": {
+      "positive_at": [
+        "Lakeshore General",
+        "St. Brigid",
+        "Riverbend",
+        "Pinecrest Rural"
+      ],
+      "negative_at": [
+        "Harbor Children's and Adults"
+      ]
+    },
+    "discharged_to_facility": {
+      "positive_at": [
+        "Lakeshore General",
+        "St. Brigid",
+        "Riverbend",
+        "Harbor Children's and Adults"
+      ],
+      "negative_at": [
+        "Pinecrest Rural"
+      ]
+    },
+    "pain_score": {
+      "positive_at": [
+        "Lakeshore General",
+        "St. Brigid",
+        "Riverbend"
+      ],
+      "negative_at": [
+        "Pinecrest Rural"
+      ]
+    }
+  },
+  "E3_floor_test": [
+    {
+      "min_member_accuracy": 0.62,
+      "decision": "PASS",
+      "global": 0.7105,
+      "worst_member": "Riverbend",
+      "worst_acc": 0.69,
+      "gap": 0.045
+    },
+    {
+      "min_member_accuracy": 0.66,
+      "decision": "PASS",
+      "global": 0.7105,
+      "worst_member": "Riverbend",
+      "worst_acc": 0.69,
+      "gap": 0.045
+    },
+    {
+      "min_member_accuracy": 0.68,
+      "decision": "PASS",
+      "global": 0.7105,
+      "worst_member": "Riverbend",
+      "worst_acc": 0.69,
+      "gap": 0.045
+    },
+    {
+      "min_member_accuracy": 0.7,
+      "decision": "BLOCKED",
+      "global": 0.7105,
+      "worst_member": "Riverbend",
+      "worst_acc": 0.69,
+      "gap": 0.045
+    }
+  ],
+  "E4_privacy_cost": [
+    {
+      "dp_noise_multiplier": 0.0,
+      "gate": {
+        "decision": "PASS",
+        "global": 0.7125,
+        "worst_member": "Riverbend",
+        "worst_acc": 0.6925,
+        "gap": 0.045
+      },
+      "fedavg_per_member": {
+        "overall": "0.713",
+        "Lakeshore General": "0.713",
+        "St. Brigid": "0.720",
+        "Riverbend": "0.693",
+        "Pinecrest Rural": "0.738",
+        "Harbor Children's and Adults": "0.700"
+      }
+    },
+    {
+      "dp_noise_multiplier": 0.1,
+      "gate": {
+        "decision": "PASS",
+        "global": 0.7105,
+        "worst_member": "Riverbend",
+        "worst_acc": 0.69,
+        "gap": 0.045
+      },
+      "fedavg_per_member": {
+        "overall": "0.711",
+        "Lakeshore General": "0.713",
+        "St. Brigid": "0.715",
+        "Riverbend": "0.690",
+        "Pinecrest Rural": "0.735",
+        "Harbor Children's and Adults": "0.700"
+      }
+    },
+    {
+      "dp_noise_multiplier": 0.3,
+      "gate": {
+        "decision": "PASS",
+        "global": 0.694,
+        "worst_member": "Riverbend",
+        "worst_acc": 0.6825,
+        "gap": 0.0325
+      },
+      "fedavg_per_member": {
+        "overall": "0.694",
+        "Lakeshore General": "0.715",
+        "St. Brigid": "0.685",
+        "Riverbend": "0.682",
+        "Pinecrest Rural": "0.693",
+        "Harbor Children's and Adults": "0.695"
+      }
+    },
+    {
+      "dp_noise_multiplier": 1.0,
+      "gate": {
+        "decision": "BLOCKED",
+        "global": 0.6315,
+        "worst_member": "Riverbend",
+        "worst_acc": 0.5925,
+        "gap": 0.0575
+      },
+      "fedavg_per_member": {
+        "overall": "0.631",
+        "Lakeshore General": "0.650",
+        "St. Brigid": "0.645",
+        "Riverbend": "0.593",
+        "Pinecrest Rural": "0.620",
+        "Harbor Children's and Adults": "0.650"
+      }
+    }
+  ],
+  "E5_boost_attack": [
+    {
+      "setting": "mean + secagg (template charter)",
+      "decision": "BLOCKED",
+      "global": 0.4335,
+      "worst_member": "Riverbend",
+      "worst_acc": 0.4175,
+      "gap": 0.045,
+      "exit_code": 1
+    },
+    {
+      "setting": "mean, secagg off",
+      "decision": "PASS",
+      "global": 0.6895,
+      "worst_member": "St. Brigid",
+      "worst_acc": 0.665,
+      "gap": 0.05,
+      "exit_code": 0
+    },
+    {
+      "setting": "trimmed_mean, secagg off, reject norm 6.0",
+      "decision": "PASS",
+      "global": 0.711,
+      "worst_member": "Riverbend",
+      "worst_acc": 0.6875,
+      "gap": 0.0525,
+      "exit_code": 0
+    }
+  ],
+  "E7_boost_scale_vs_gate": [
+    {
+      "scale": 1.5,
+      "decision": "PASS",
+      "global": 0.6915,
+      "worst_member": "St. Brigid",
+      "worst_acc": 0.6725,
+      "gap": 0.045,
+      "exit_code": 0
+    },
+    {
+      "scale": 2.0,
+      "decision": "BLOCKED",
+      "global": 0.672,
+      "worst_member": "St. Brigid",
+      "worst_acc": 0.655,
+      "gap": 0.04,
+      "exit_code": 1
+    },
+    {
+      "scale": 3.0,
+      "decision": "BLOCKED",
+      "global": 0.5785,
+      "worst_member": "Riverbend",
+      "worst_acc": 0.535,
+      "gap": 0.0725,
+      "exit_code": 1
+    },
+    {
+      "scale": 5.0,
+      "decision": "BLOCKED",
+      "global": 0.361,
+      "worst_member": "St. Brigid",
+      "worst_acc": 0.345,
+      "gap": 0.055,
+      "exit_code": 1
+    },
+    {
+      "scale": 10.0,
+      "decision": "BLOCKED",
+      "global": 0.4335,
+      "worst_member": "Riverbend",
+      "worst_acc": 0.4175,
+      "gap": 0.045,
+      "exit_code": 1
+    }
+  ],
+  "restored_gate": {
+    "decision": "PASS",
+    "global": 0.7105,
+    "worst_member": "Riverbend",
+    "worst_acc": 0.69,
+    "gap": 0.045
+  },
+  "E6_harbor_fine_tune": {
+    "federated_model_as_is": {
+      "accuracy": 0.7,
+      "alone_pred": 0.477,
+      "alone_actual": 0.31,
+      "not_alone_pred": 0.34,
+      "not_alone_actual": 0.439
+    },
+    "fine_tuned_20_epochs_on_Harbor_rows": {
+      "accuracy": 0.7025,
+      "alone_pred": 0.441,
+      "alone_actual": 0.31,
+      "not_alone_pred": 0.358,
+      "not_alone_actual": 0.439
+    },
+    "fine_tuned_100_epochs_on_Harbor_rows": {
+      "accuracy": 0.7175,
+      "alone_pred": 0.388,
+      "alone_actual": 0.31,
+      "not_alone_pred": 0.395,
+      "not_alone_actual": 0.439
+    }
+  }
+}

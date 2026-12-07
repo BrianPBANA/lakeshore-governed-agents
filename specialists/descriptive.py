@@ -1,8 +1,8 @@
 """
 DESCRIPTIVE SPECIALIST: what happened. Aggregates only; a member's rows never leave its file.
 
-Working tools: summarize_member, segment_breakdown, trend_by_month.
-TODO for your team: at least one more (for example compare_month_over_month, top_segments_consortium_wide).
+Working tools: summarize_member, segment_breakdown, trend_by_month, compare_month_over_month, top_segments_consortium_wide.
+Privacy rule for the new tools: counts and rates only; a cell with fewer than MIN_CELL rows is suppressed.
 """
 from collections import Counter, defaultdict
 
@@ -51,3 +51,41 @@ def trend_by_month(member):
     hi = max(rates, key=rates.get)
     lo = min(rates, key=rates.get)
     return {"member": member, "rate_by_month": rates, "highest_month": hi, "lowest_month": lo}
+
+
+MIN_CELL = 10   # small-cell suppression: a rate computed from fewer rows is not reported
+
+
+@T.tool("compare_month_over_month", "Readmission rate in one month versus the previous month for one member, with row counts and the change in percentage points. Aggregate only.",
+        T.obj_schema({"member": ("string", "member name"), "month": ("integer", "month 2 to 12 (compared with month - 1)")}), kind="read")
+def compare_month_over_month(member, month):
+    c = D.member(member)
+    lab = D.label()
+    month = int(month)
+    if not 2 <= month <= 12:
+        return {"error": "month must be 2 to 12"}
+    def rate(m):
+        ys = [int(r[lab]) for r in c.rows if int(r["month"]) == m]
+        return (len(ys), round(sum(ys) / len(ys), 3)) if len(ys) >= MIN_CELL else (len(ys), None)
+    n1, r1 = rate(month)
+    n0, r0 = rate(month - 1)
+    delta = round((r1 - r0) * 100, 1) if r1 is not None and r0 is not None else None
+    return {"member": member, "month": month, "rows": n1, "rate": r1, "previous_month": month - 1, "previous_rows": n0,
+            "previous_rate": r0, "change_pp": delta, "note": "rate suppressed (fewer than %d rows)" % MIN_CELL if None in (r1, r0) else "ok"}
+
+
+@T.tool("top_segments_consortium_wide", "Counts and rates for one segment column summed over all members (for example ward or payer), highest rate first. Cells under 10 rows are suppressed. No member's rows are returned.",
+        T.obj_schema({"segment": ("string", "a segment column from the data card"), "top_k": ("integer", "how many segment values, default 3")}, required=["segment"]), kind="read")
+def top_segments_consortium_wide(segment, top_k=3):
+    if segment not in D.world().segments:
+        return {"error": f"{segment} is not a segment column; choose from {D.world().segments}"}
+    lab = D.label()
+    tot, pos = Counter(), Counter()
+    for c in D.world().clients:
+        for r in c.rows:
+            tot[r[segment]] += 1
+            pos[r[segment]] += int(r[lab])
+    rows = [(k, tot[k], round(pos[k] / tot[k], 3)) for k in tot if tot[k] >= MIN_CELL]
+    rows.sort(key=lambda x: -x[2])
+    return {"segment": segment, "members_pooled_as_counts_only": len(D.world().clients),
+            "top": [{"value": k, "rows": n, "outcome_rate": r} for k, n, r in rows[:int(top_k)]]}
