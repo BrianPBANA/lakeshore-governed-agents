@@ -19,6 +19,15 @@ What I decided (a charter or policy line I argued for, and why). Candidates from
 What I learned:
 What I would do differently:
 
+What I built (files and tools by name): I created the team repository from the template and set up the collaborators and the CI workflow check (.github/workflows/ci.yml). I brought the project build into the repo and ran python run_federation.py --baselines, python -m pytest -q tests/ and python evaluation/run_eval.py to confirm the gate passes, 47 tests pass and the gold set scores 27 of 27. I made the seeded-regression branch that produced the red Actions run by removing compare_members from allowed_tools in governance/agent_policy.json. I edited docs/final_report.md (the red and green run links and the OpenAI planner status), docs/agent_card.md (the OpenAI planner row) and filled in the owners in governance/agent_policy.json, governance/federation_policy.json, docs/privacy_analysis.md and the roles table in this file. Most of the code in specialists/, coordinator.py, agent/ and evaluation/ was written by an AI assistant, not by me.
+
+What I decided: I decided we would present with the scripted planner because the team had no OpenAI key, and to say so in docs/agent_card.md and docs/final_report.md instead of leaving that row empty. I chose compare_members as the control to break, because removing it made four gold questions fail and dropped the pass rate to 0.85 against the 0.90 threshold, which is the red run.
+
+What I learned: A control you cannot show failing is only a belief. Removing one tool turned the gate red, and that is what proves the gate works. The policy sits around the planner, so the planner can change without the rules changing.
+
+What I would do differently: Ask for an OpenAI key at the start so we could test the planner on a real model. I would also check the repo name in the address bar before editing, because I opened the template fork twice by mistake.
+
+
 (Repeat for every member.)
 
 ## AI-use disclosure
