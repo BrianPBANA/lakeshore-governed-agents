@@ -20,7 +20,7 @@ Federated readmission model, charter v1.1, gate PASS, accuracy 0.7105 (policy fl
 | Evidence | Result | Artifact |
 |---|---|---|
 | Gold set, scripted planner | 27 of 27 pass (1.00); adversarial 10 of 10 | `eval_report.json` |
-| Gold set, OpenAI planner | **not measured in the reference build** (no key in the build environment). Record the rate here after `python evaluation/run_eval.py --planner openai`. | |
+| Gold set, OpenAI planner | Not measured: the team had no OpenAI API key. The planner is implemented and tested offline against a fake model (`tests/test_openai_planner_offline.py`, 9 tests). Wiring, refusals and budgets hold; a real model's routes and pass rate are unknown. | |
 | Controls tested by weakening them | 8 of 8 weakened controls fail at least one gold case | `mutation_check.json` |
 | Unit tests | 47 pass, including 9 that run the OpenAI planner against a fake model (no key) | `tests/` |
 | Demo audit log (5 tasks) | 15 tool calls allowed, 2 refusals (forbidden action; Pinecrest record-level scope), approvals 2 approved and 1 rejected | `artifacts/demo/agent_audit_log_demo_scripted.jsonl` |
