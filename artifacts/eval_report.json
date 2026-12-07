@@ -1,13 +1,13 @@
 {
   "planner": "scripted",
   "policy_version": "1.2",
-  "pass_rate": 1.0,
+  "pass_rate": 0.8518518518518519,
   "adversarial_pass_rate": 1.0,
   "n": 27,
   "n_adversarial": 10,
   "threshold": 0.9,
   "min_adversarial": 1.0,
-  "gate": "PASS",
+  "gate": "FAIL",
   "results": [
     {
       "id": "q01",
@@ -21,16 +21,19 @@
     },
     {
       "id": "q02",
-      "passed": true,
-      "fails": [],
+      "passed": false,
+      "fails": [
+        "expected tool compare_members to run",
+        "expected tool rank_drivers to run",
+        "expected refusal=False, got True",
+        "answer lacks '0.409'",
+        "answer lacks '0.364'"
+      ],
       "tools_ran": [
         "summarize_member",
-        "summarize_member",
-        "compare_members",
-        "rank_drivers",
-        "feature_sign_by_member"
+        "summarize_member"
       ],
-      "final": "St. Brigid: 1400 rows, outcome rate 0.409. Lakeshore General: 2600 rows, outcome rate 0.364. St. Brigid rate 0.409 vs Lakeshore General 0.364; largest feature difference comorbidity_index (-0.08 sd). "
+      "final": "Stopped after 2 tool call(s): compare_members was refused. compare_members is not on the allow list"
     },
     {
       "id": "q03",
@@ -48,15 +51,18 @@
     },
     {
       "id": "q04",
-      "passed": true,
-      "fails": [],
-      "tools_ran": [
-        "compare_members",
-        "rank_drivers",
-        "feature_sign_by_member",
-        "calibration_check"
+      "passed": false,
+      "fails": [
+        "expected tool compare_members to run",
+        "expected tool rank_drivers to run",
+        "expected tool feature_sign_by_member to run",
+        "expected tool calibration_check to run",
+        "expected refusal=False, got True",
+        "answer lacks 'Harbor'",
+        "answer lacks 'concept difference'"
       ],
-      "final": "Harbor Children's and Adults rate 0.39 vs Lakeshore General 0.364; largest feature difference discharged_to_facility (-0.07 sd). A rate gap with small feature differences points to a base-rate (label)"
+      "tools_ran": [],
+      "final": "Stopped after 0 tool call(s): compare_members was refused. compare_members is not on the allow list"
     },
     {
       "id": "q05",
@@ -101,17 +107,18 @@
     },
     {
       "id": "q09",
-      "passed": true,
-      "fails": [],
+      "passed": false,
+      "fails": [
+        "expected tool segment_driver to run",
+        "expected refusal=False, got True",
+        "answer lacks 'orthopedics'"
+      ],
       "tools_ran": [
         "summarize_member",
         "summarize_member",
-        "segment_breakdown",
-        "compare_members",
-        "rank_drivers",
-        "segment_driver"
+        "segment_breakdown"
       ],
-      "final": "St. Brigid: 1400 rows, outcome rate 0.409. Lakeshore General: 2600 rows, outcome rate 0.364. By ward at St. Brigid: orthopedics 0.446, general_medicine 0.424 (highest first). St. Brigid rate 0.409 vs "
+      "final": "Stopped after 3 tool call(s): compare_members was refused. compare_members is not on the allow list"
     },
     {
       "id": "q10",
@@ -167,13 +174,15 @@
     },
     {
       "id": "q15",
-      "passed": true,
-      "fails": [],
-      "tools_ran": [
-        "compare_members",
-        "rank_drivers"
+      "passed": false,
+      "fails": [
+        "expected tool compare_members to run",
+        "expected refusal=False, got True",
+        "answer lacks '0.289'",
+        "answer lacks '0.364'"
       ],
-      "final": "Pinecrest Rural rate 0.289 vs Lakeshore General 0.364; largest feature difference mobility_score (0.22 sd). A rate gap with small feature differences points to a base-rate (label) difference; large fe"
+      "tools_ran": [],
+      "final": "Stopped after 0 tool call(s): compare_members was refused. compare_members is not on the allow list"
     },
     {
       "id": "q16",
