@@ -6,10 +6,10 @@
 | Role | Files and tools it owns | Person |
 |---|---|---|
 | Federation owner | `governance/federation_policy.json`, `run_federation.py`, `experiments/run_experiments.py`, `docs/model_card.md`, `docs/privacy_analysis.md` | Myong Brian Pak |
-| Descriptive owner | `specialists/descriptive.py` (`compare_month_over_month`, `top_segments_consortium_wide`) | Myong Brian Pak |
-| Diagnostic owner | `specialists/diagnostic.py` (`feature_sign_by_member`, `explain_change`, `segment_driver`) | Myong Brian Pak |
-| Predictive owner | `specialists/predictive.py` (`calibration_check`, `what_if`) | Myong Brian Pak |
-| Prescriptive owner | `specialists/prescriptive.py` (`recommend_action` rule, `workload_forecast`), `docs/approval_design.md` | Myong Brian Pak |
+| Descriptive owner | `specialists/descriptive.py` (`compare_month_over_month`, `top_segments_consortium_wide`) | Abdul Rahman Mohammed (rahmanabdulmohammed3) |
+| Diagnostic owner | `specialists/diagnostic.py` (`feature_sign_by_member`, `explain_change`, `segment_driver`) | Sharon Das |
+| Predictive owner | `specialists/predictive.py` (`calibration_check`, `what_if`) | Sharon Das |
+| Prescriptive owner | `specialists/prescriptive.py` (`recommend_action` rule, `workload_forecast`), `docs/approval_design.md` | Abdul Rahman Mohammed (rahmanabdulmohammed3) |
 | Governance and CI owner | `governance/agent_policy.json`, `evaluation/`, `.github/workflows/ci.yml`, `docs/risk_register.md`, `docs/agent_card.md`, `docs/deployment_monitoring_plan.md` | Myong Brian Pak |
 | Coordinator (everyone) | `coordinator.py` routing and `SYSTEM_PROMPT`, `agent/loop.py` | all |
 
