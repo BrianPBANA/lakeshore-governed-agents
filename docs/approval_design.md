@@ -1,6 +1,6 @@
 # Approval design
 
-Source: `agent/tools.py` kinds, `governance/agent_policy.json` v1.2, `agent/loop.py` (the prompt). Kinds: read (aggregate data), analyze (computation), model (prediction), write (reversible, logged), act (changes the world), never.
+Source: `agent/tools.py` kinds, `governance/agent_policy.json` v1.3, `agent/loop.py` (the prompt). Kinds: read (aggregate data), analyze (computation), model (prediction), write (reversible, logged), act (changes the world), never.
 
 ## Every tool, classified
 | Tool | Kind | Approval | Reason |
