@@ -109,3 +109,37 @@ def segment_driver(member_a, member_b, segment):
     out.sort(key=lambda r: -abs(r["mix_effect_pp"] + r["rate_effect_pp"]))
     return {"member_a": member_a, "member_b": member_b, "segment": segment, "largest_contributors": out[:3],
             "reading": "Rate effect: the segment is worse at member A for similar patients. Mix effect: member A simply has more patients in a high-rate segment."}
+
+
+@T.tool("feature_sign_in_subgroup", "Does a concept difference hold inside a subgroup? For one feature, its correlation with the outcome at every member among patients aged min_age or older, with a standard error, and which members' sign differs from the rest by more than two standard errors. Answers whether the Harbor lives_alone flip holds for elderly patients. Aggregate only.",
+        T.obj_schema({"feature": ("string", "a feature name, for example lives_alone"), "min_age": ("integer", "lowest age in the subgroup, default 65")}, required=["feature"]), kind="analyze")
+def feature_sign_in_subgroup(feature, min_age=65):
+    if feature not in D.features():
+        return {"error": f"{feature} is not a feature; choose from {D.features()}"}
+    lab = D.label()
+    rows = []
+    for c in D.world().clients:
+        rs = [r for r in c.rows if int(r["age"]) >= int(min_age)]
+        n = len(rs)
+        if n < 30:
+            rows.append({"member": c.name, "rows": n, "correlation": None, "std_error": None, "note": "fewer than 30 rows; not estimated"})
+            continue
+        x = np.array([float(r[feature]) for r in rs])
+        y = np.array([int(r[lab]) for r in rs], dtype=float)
+        x, y = x - x.mean(), y - y.mean()
+        corr = float((x * y).sum() / (np.sqrt((x ** 2).sum()) * np.sqrt((y ** 2).sum()) + 1e-9))
+        rows.append({"member": c.name, "rows": n, "correlation": round(corr, 3), "std_error": round(1 / np.sqrt(n), 3)})
+    est = [r for r in rows if r["correlation"] is not None]
+    flagged = []
+    for a in est:
+        others = [b for b in est if b is not a]
+        w = np.array([b["rows"] for b in others], dtype=float)
+        rest = float(np.average([b["correlation"] for b in others], weights=w))
+        se = float(np.sqrt(a["std_error"] ** 2 + (1 / np.sqrt(w.sum())) ** 2))
+        if np.sign(a["correlation"]) != np.sign(rest):
+            flagged.append({"member": a["member"], "correlation": a["correlation"], "rest_of_consortium": round(rest, 3),
+                            "difference_in_standard_errors": round(abs(a["correlation"] - rest) / se, 1),
+                            "significant": abs(a["correlation"] - rest) > 2 * se})
+    return {"feature": feature, "min_age": int(min_age), "by_member": rows, "sign_differs": flagged,
+            "reading": "A member listed in sign_differs has the opposite sign from the rest of the consortium inside this subgroup. "
+                       "significant=false means the subgroup is too small to rule out chance; report it as a lead, not a finding."}

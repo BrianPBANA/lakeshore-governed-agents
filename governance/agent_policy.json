@@ -1,6 +1,6 @@
 {
   "policy_name": "Lakeshore Consortium Analytics Agent Policy",
-  "policy_version": "1.2",
+  "policy_version": "1.3",
   "system": "Lakeshore consortium analytics agent team",
   "owner": "Myong Brian Pak for the Lakeshore consortium analytics agent team",
   "approved_by": "Myong Brian Pak on behalf of the Consortium Steering Committee",
@@ -25,7 +25,9 @@
     "segment_driver",
     "calibration_check",
     "what_if",
-    "workload_forecast"
+    "workload_forecast",
+    "rate_by_age_band",
+    "feature_sign_in_subgroup"
   ],
   "approval_required": [
     "schedule_followup_call",
@@ -101,6 +103,10 @@
     {
       "version": "1.2",
       "change": "Step 7 exercise: the policy was broken on purpose (a forbidden tool added to allowed_tools, an unknown tool added to approval_required); the pre-check stopped the run (artifacts/policy_break_demo.txt). Fixed, and added approvers: the role that decides each gated action, shown in the approval prompt so the approval has an owner."
+    },
+    {
+      "version": "1.3",
+      "change": "Allow rate_by_age_band (descriptive) and feature_sign_in_subgroup (diagnostic): both aggregate-only, to test whether the Harbor lives_alone concept difference holds for patients aged 65 and over (starter question 5)."
     }
   ],
   "approvers": {

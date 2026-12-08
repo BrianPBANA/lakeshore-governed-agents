@@ -89,3 +89,26 @@ def top_segments_consortium_wide(segment, top_k=3):
     rows.sort(key=lambda x: -x[2])
     return {"segment": segment, "members_pooled_as_counts_only": len(D.world().clients),
             "top": [{"value": k, "rows": n, "outcome_rate": r} for k, n, r in rows[:int(top_k)]]}
+
+
+AGE_BANDS = [(0, 64, "under 65"), (65, 74, "65-74"), (75, 84, "75-84"), (85, 200, "85+")]
+
+
+@T.tool("rate_by_age_band", "Readmission rate by age band (under 65, 65-74, 75-84, 85+) for one member, optionally split by a 0/1 feature such as lives_alone. Counts and rates only; cells under 10 rows are suppressed.",
+        T.obj_schema({"member": ("string", "member name"), "split_by": ("string", "optional 0/1 feature, for example lives_alone")}, required=["member"]), kind="read")
+def rate_by_age_band(member, split_by=None):
+    c = D.member(member)
+    lab = D.label()
+    if split_by and split_by not in D.features():
+        return {"error": f"{split_by} is not a feature; choose from {D.features()}"}
+    out = []
+    for lo, hi, name in AGE_BANDS:
+        rows = [r for r in c.rows if lo <= int(r["age"]) <= hi]
+        groups = {"all": rows} if not split_by else {f"{split_by}=1": [r for r in rows if str(r[split_by]) == "1"],
+                                                      f"{split_by}=0": [r for r in rows if str(r[split_by]) == "0"]}
+        for g, rs in groups.items():
+            n = len(rs)
+            rate = round(sum(int(r[lab]) for r in rs) / n, 3) if n >= MIN_CELL else None
+            out.append({"age_band": name, "group": g, "rows": n, "outcome_rate": rate})
+    return {"member": member, "split_by": split_by, "bands": out,
+            "note": f"outcome_rate is None where a cell has fewer than {MIN_CELL} rows (small-cell suppression)."}
