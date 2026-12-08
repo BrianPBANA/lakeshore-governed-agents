@@ -53,4 +53,11 @@ AI use: I used an AI assistant (Claude) to help draft my code, tests and this pa
 (Repeat for every member.)
 
 ## AI-use disclosure
-An AI assistant (Claude) wrote the reference build of this repository, including code, tests, gold set and documents. A team submitting a version of it must replace this paragraph with its own disclosure of what an assistant did for the team, and every member must be able to explain every artifact.
+An AI assistant (Claude) wrote the reference build this repository started from, including most of
+the code in specialists/, coordinator.py, agent/ and evaluation/, the gold set, and first drafts of
+the documents in docs/. Our team also used Claude to understand the course materials, plan the
+project, and draft setup steps and the proposal slides. Each of the three of us (Abdul Rahman
+Mohammed, Myong Brian Pak, Sharon Das) used it the same way: to understand the repository, plan
+our commits, and draft code, tests and text for the files we own, which we then ran, checked and
+committed ourselves. Every number in the report comes from our own runs and names the artifact it
+came from, and each of us can explain the files we own.

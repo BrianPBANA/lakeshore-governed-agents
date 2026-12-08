@@ -50,7 +50,14 @@ python coordinator.py --planner openai --approve ask --question "..."
 Default model `gpt-4o-mini`; set `OPENAI_MODEL` to change. CI uses the scripted planner (deterministic, free).
 
 ## AI-use disclosure
-An AI assistant (Claude) wrote this reference build: code, tests, gold set and documents. A team replaces this paragraph with its own disclosure (see `docs/contributions.md`).
+An AI assistant (Claude) wrote the reference build this repository started from, including most of
+the code in specialists/, coordinator.py, agent/ and evaluation/, the gold set, and first drafts of
+the documents in docs/. Our team also used Claude to understand the course materials, plan the
+project, and draft setup steps and the proposal slides. Each of the three of us (Abdul Rahman
+Mohammed, Myong Brian Pak, Sharon Das) used it the same way: to understand the repository, plan
+our commits, and draft code, tests and text for the files we own, which we then ran, checked and
+committed ourselves. Every number in the report comes from our own runs and names the artifact it
+came from, and each of us can explain the files we own.
 
 ## What is not done in this build
 The OpenAI planner is tested only against a fake model (`tests/test_openai_planner_offline.py`): wiring, refusals and budgets are verified, but a real model's routes, traces and pass rate are not; and the demo video link has not been added yet.
