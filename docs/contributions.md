@@ -14,10 +14,6 @@
 | Coordinator (everyone) | `coordinator.py` routing and `SYSTEM_PROMPT`, `agent/loop.py` | all |
 
 ## Myong Brian Pak, BrianPBANA
-What I built (files and tools by name):
-What I decided (a charter or policy line I argued for, and why). Candidates from this build: noise 0.3 to 0.1 (`federation_policy.json` v1.1); the Harbor clause; the home-visit rule threshold of comorbidity index 4; the prohibited-use phrase list; the 0.90 threshold; the approver roles:
-What I learned:
-What I would do differently:
 
 What I built (files and tools by name): I created the team repository from the template and set up the collaborators and the CI workflow check (.github/workflows/ci.yml). I brought the project build into the repo and ran python run_federation.py --baselines, python -m pytest -q tests/ and python evaluation/run_eval.py to confirm the gate passes, 47 tests pass and the gold set scores 27 of 27. I made the seeded-regression branch that produced the red Actions run by removing compare_members from allowed_tools in governance/agent_policy.json. I edited docs/final_report.md (the red and green run links and the OpenAI planner status), docs/agent_card.md (the OpenAI planner row) and filled in the owners in governance/agent_policy.json, governance/federation_policy.json, docs/privacy_analysis.md and the roles table in this file. Most of the code in specialists/, coordinator.py, agent/ and evaluation/ was written by an AI assistant, not by me.
 

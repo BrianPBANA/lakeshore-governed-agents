@@ -1,8 +1,8 @@
 # Model Card: Lakeshore Readmission Consortium (5 hospitals), federated readmitted_30d model
 
-**Gate decision: PASS**  (charter v1.1, coordinator: [TEAM: name the governance owner here] (rotates annually under the charter))
+**Gate decision: PASS**  (charter v1.1, coordinator: Myong Brian Pak (rotates annually under the charter))
 
-Generated 2026-12-07 22:10 UTC  |  policy sha256 `d95254fb2958`  |  run id `9e8a14c0`
+Generated 2026-12-08 00:26 UTC  |  policy sha256 `113f27d1bd03`  |  run id `ce41273a`
 
 ## How this model was trained
 - Federated averaging across 5 members, 15 rounds, up to 5 local epochs per round.

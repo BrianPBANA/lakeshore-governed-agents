@@ -1,6 +1,6 @@
 # Agent card: Lakeshore consortium analytics agent team
 
-Policy: Lakeshore Consortium Analytics Agent Policy v1.2. Owner: [TEAM: governance owner] for the Lakeshore consortium analytics agent team. Approved by: [TEAM: name] on behalf of the Consortium Steering Committee.
+Policy: Lakeshore Consortium Analytics Agent Policy v1.2. Owner: Myong Brian Pak for the Lakeshore consortium analytics agent team. Approved by: Myong Brian Pak on behalf of the Consortium Steering Committee.
 
 ## Purpose and limits
 Answer descriptive, diagnostic, predictive and prescriptive questions about 30-day readmission across the consortium, and arrange follow-up resources for high-risk discharges at the home member. Decision support only.
