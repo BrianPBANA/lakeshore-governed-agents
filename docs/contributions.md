@@ -13,7 +13,7 @@
 | Governance and CI owner | `governance/agent_policy.json`, `evaluation/`, `.github/workflows/ci.yml`, `docs/risk_register.md`, `docs/agent_card.md`, `docs/deployment_monitoring_plan.md` | Myong Brian Pak |
 | Coordinator (everyone) | `coordinator.py` routing and `SYSTEM_PROMPT`, `agent/loop.py` | all |
 
-## [TEAM: name], [GitHub username]
+## Myong Brian Pak, BrianPBANA
 What I built (files and tools by name):
 What I decided (a charter or policy line I argued for, and why). Candidates from this build: noise 0.3 to 0.1 (`federation_policy.json` v1.1); the Harbor clause; the home-visit rule threshold of comorbidity index 4; the prohibited-use phrase list; the 0.90 threshold; the approver roles:
 What I learned:
