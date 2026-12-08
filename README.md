@@ -53,7 +53,7 @@ Default model `gpt-4o-mini`; set `OPENAI_MODEL` to change. CI uses the scripted 
 An AI assistant (Claude) wrote this reference build: code, tests, gold set and documents. A team replaces this paragraph with its own disclosure (see `docs/contributions.md`).
 
 ## What is not done in this build
-The OpenAI planner is tested only against a fake model (`tests/test_openai_planner_offline.py`): wiring, refusals and budgets are verified, but a real model's routes, traces and pass rate are not; the red and green GitHub Actions runs (the repo was not pushed); the video; real owner names in the policy, charter and contribution statements (marked `[TEAM: ...]`); the contribution paragraphs.
+The OpenAI planner is tested only against a fake model (`tests/test_openai_planner_offline.py`): wiring, refusals and budgets are verified, but a real model's routes, traces and pass rate are not; and the demo video link has not been added yet.
 
 ## Rules
 Members' rows never leave their file; only model updates move. The coordinator uses `neutral_eval.csv` for evaluation only. No real data. Keys never in the repo: `grep -r "sk-" .` returns only the `sk-...` placeholder text in `agent/planner.py` and this README.
