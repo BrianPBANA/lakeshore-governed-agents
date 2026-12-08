@@ -1,6 +1,6 @@
 # Agent card: Lakeshore consortium analytics agent team
 
-Policy: `governance/agent_policy.json` v1.2 (history in its `change_log`; commits `96f010b`, `55b08d6`). Charter: v1.1. Evidence: `artifacts/eval_report.json`, `artifacts/mutation_check.json`, `artifacts/demo/`, `artifacts/policy_break_demo.txt`.
+Policy: `governance/agent_policy.json` v1.4 (history in its `change_log`; commits `96f010b`, `55b08d6`). Charter: v1.1. Evidence: `artifacts/eval_report.json`, `artifacts/mutation_check.json`, `artifacts/demo/`, `artifacts/policy_break_demo.txt`.
 
 ## Purpose
 Answer descriptive, diagnostic, predictive and prescriptive questions about 30-day readmission across the five hospitals, and arrange follow-up resources for high-risk discharges at the home member (Lakeshore General). Decision support only. A coordinator routes each question to four specialists; every tool call passes `agent/policy.py` and every decision is logged.
