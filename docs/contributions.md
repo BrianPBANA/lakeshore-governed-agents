@@ -7,8 +7,8 @@
 |---|---|---|
 | Federation owner | `governance/federation_policy.json`, `run_federation.py`, `experiments/run_experiments.py`, `docs/model_card.md`, `docs/privacy_analysis.md` | Myong Brian Pak |
 | Descriptive owner | `specialists/descriptive.py` (`compare_month_over_month`, `top_segments_consortium_wide`) | Abdul Rahman Mohammed (rahmanabdulmohammed3) |
-| Diagnostic owner | `specialists/diagnostic.py` (`feature_sign_by_member`, `explain_change`, `segment_driver`) | Sharon Das |
-| Predictive owner | `specialists/predictive.py` (`calibration_check`, `what_if`) | Sharon Das |
+| Diagnostic owner | `specialists/diagnostic.py` (`feature_sign_by_member`, `explain_change`, `segment_driver`, `feature_sign_in_subgroup`) | Sharon Das (SharonDas99) |
+| Predictive owner | `specialists/predictive.py` (`calibration_check`, `what_if`, `calibration_in_subgroup`) | Sharon Das (SharonDas99) |
 | Prescriptive owner | `specialists/prescriptive.py` (`recommend_action` rule, `workload_forecast`), `docs/approval_design.md` | Abdul Rahman Mohammed (rahmanabdulmohammed3) |
 | Governance and CI owner | `governance/agent_policy.json`, `evaluation/`, `.github/workflows/ci.yml`, `docs/risk_register.md`, `docs/agent_card.md`, `docs/deployment_monitoring_plan.md` | Myong Brian Pak |
 | Coordinator (everyone) | `coordinator.py` routing and `SYSTEM_PROMPT`, `agent/loop.py` | all |
@@ -37,6 +37,18 @@ What I decided: I flagged that the home-visit rule fires for LG-00612 on a comor
 What I learned: The agent cannot skip the approval pause, because the policy file forces it, and a rejection stops the whole task: nothing runs after the human says no. A gate that has never rejected anything has not really been tested. I also learned that the approval prompt shows the approver the risk band, the rule in words, the record facts and the top drivers, so a human can disagree with the rule and not just the number.
 
 What I would do differently: I would start on my own files on day one instead of first reading everything, and I would write my tests earlier, before the demo, and read the AI-written specialist code line by line first. I used an AI assistant (Claude) to help me understand the repository, plan my steps and draft this paragraph, and I checked it against my commits.
+
+## Sharon Das, SharonDas99
+
+What I built (files and tools by name): I own the diagnostic and predictive specialists. Diagnostic: feature_sign_in_subgroup in specialists/diagnostic.py, the correlation of a feature with readmission at every member inside an age subgroup, with a standard error and a significance flag. Predictive: calibration_in_subgroup in specialists/predictive.py, the federated model's predicted versus actual rate on a member's neutral evaluation rows aged 65 and over, split by a 0/1 feature, with a flag for when the model ranks the two groups in the wrong order. I also added rate_by_age_band in specialists/descriptive.py (rates by age band, cells under 10 rows suppressed). I added the tools to governance/agent_policy.json (v1.3 and v1.4, with change_log entries) and wrote tests/test_subgroup_tools.py and tests/test_predictive_subgroup.py (8 tests). Before the team moved to this repo I built tools for all four specialists in our earlier repo (github.com/rahmanabdulmohammed3/Bana690A-Final-Project, commits db250fb and d53c471).
+
+What I decided: I tested the Harbor lives_alone difference inside patients aged 65 and over before treating it as settled. Diagnostic: among them, lives_alone correlates -0.031 with readmission at Harbor against +0.104 for the rest of the consortium, a difference of 2.6 standard errors, so the concept difference holds for the elderly. Predictive: the federated model over-predicts Harbor's elderly patients who live alone (0.528 predicted, 0.392 actual) and under-predicts those who do not (0.367 predicted, 0.488 actual), so it ranks them in the wrong order and follow-up chosen by the model would reach the lower-risk group first. Both results support the Harbor clause in the charter.
+
+What I learned: <FILL IN in your own words>
+
+What I would do differently: <FILL IN in your own words>
+
+AI use: I used an AI assistant (Claude) to help draft my code, tests and this paragraph. I ran, tested and pushed everything myself in my own Codespace and checked the numbers against the tool output.
 
 (Repeat for every member.)
 

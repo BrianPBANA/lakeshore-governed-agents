@@ -95,3 +95,34 @@ def what_if(member, record_id, feature, value):
     return {"member": member, "record_id": record_id, "feature": feature, "from": r[feature], "to": value,
             "probability_before": round(before, 3), "probability_after": round(after, 3), "change_pp": round((after - before) * 100, 1),
             "note": "Model-based what-if, not a causal estimate."}
+
+
+@T.tool("calibration_in_subgroup", "Is the federated model calibrated for an age subgroup of one member, split by a 0/1 feature? Predicted versus actual rate on the member's neutral evaluation rows aged min_age or older, for feature=1 and feature=0, and whether the model ranks the two groups in the wrong order. Aggregate only; cells under 10 rows are suppressed.",
+        T.obj_schema({"member": ("string", "member name"), "feature": ("string", "a 0/1 feature, for example lives_alone"), "min_age": ("integer", "lowest age in the subgroup, default 65")}, required=["member", "feature"]), kind="analyze")
+def calibration_in_subgroup(member, feature, min_age=65):
+    w = D.world()
+    names = [c.name for c in w.clients]
+    if member not in names:
+        return {"error": f"no member {member}"}
+    m = _m()
+    if feature not in m["features"]:
+        return {"error": f"{feature} is not a feature"}
+    X, y = w.test_for(names.index(member))
+    probs = 1 / (1 + np.exp(-(X @ np.array(m["weights"]) + m["bias"])))
+    def raw(f):
+        mu, sd = m["human_units_mean_sd"][f]
+        return X[:, m["features"].index(f)] * sd + mu
+    old = raw("age") >= int(min_age)
+    flag = raw(feature) > 0.5
+    groups = {}
+    for name, mask in ((f"{feature}=1", old & flag), (f"{feature}=0", old & ~flag)):
+        n = int(mask.sum())
+        groups[name] = ({"rows": n, "note": "suppressed (fewer than 10 rows)"} if n < 10 else
+                        {"rows": n, "predicted_rate": round(float(probs[mask].mean()), 3), "actual_rate": round(float(y[mask].mean()), 3),
+                         "gap_pp": round(float((probs[mask].mean() - y[mask].mean()) * 100), 1)})
+    a, b = groups[f"{feature}=1"], groups[f"{feature}=0"]
+    reversed_order = ("predicted_rate" in a and "predicted_rate" in b and
+                      (a["predicted_rate"] - b["predicted_rate"]) * (a["actual_rate"] - b["actual_rate"]) < 0)
+    return {"member": member, "feature": feature, "min_age": int(min_age), "groups": groups, "ranking_reversed": bool(reversed_order),
+            "reading": "ranking_reversed=true means the model puts the lower-risk group above the higher-risk one, so follow-up chosen by the model "
+                       "would go to the wrong group first. Evidence for the member's charter clause (fine-tune or drop the feature there)."}
