@@ -44,9 +44,9 @@ What I built (files and tools by name): I own the diagnostic and predictive spec
 
 What I decided: I tested the Harbor lives_alone difference inside patients aged 65 and over before treating it as settled. Diagnostic: among them, lives_alone correlates -0.031 with readmission at Harbor against +0.104 for the rest of the consortium, a difference of 2.6 standard errors, so the concept difference holds for the elderly. Predictive: the federated model over-predicts Harbor's elderly patients who live alone (0.528 predicted, 0.392 actual) and under-predicts those who do not (0.367 predicted, 0.488 actual), so it ranks them in the wrong order and follow-up chosen by the model would reach the lower-risk group first. Both results support the Harbor clause in the charter.
 
-What I learned: <FILL IN in your own words>
+What I learned: A model can look fine for a hospital overall and still rank one group of patients backwards, so a finding has to be checked inside the subgroup the question is about.
 
-What I would do differently: <FILL IN in your own words>
+What I would do differently: Agree on one team repo at the start, so all my work is in one history instead of split across two repos.
 
 AI use: I used an AI assistant (Claude) to help draft my code, tests and this paragraph. I ran, tested and pushed everything myself in my own Codespace and checked the numbers against the tool output.
 
