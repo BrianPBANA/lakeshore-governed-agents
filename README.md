@@ -23,7 +23,7 @@ Expected: gate PASS (global 0.7105, worst member Riverbend 0.690, gap 0.045); `G
 | Experiments (baselines, odd member, floor, privacy cost, attacks, Harbor fine-tune) | `experiments/run_experiments.py`, `artifacts/experiments.json` |
 | Coordinator, scripted and OpenAI planners | `coordinator.py`, `agent/planner.py` |
 | Four specialists, 22 tools | `specialists/` |
-| Agent policy (v1.2) | `governance/agent_policy.json`, `agent/policy.py` |
+| Agent policy (v1.4) | `governance/agent_policy.json`, `agent/policy.py` |
 | Gold set (27, 10 adversarial), evaluation gate, mutation check | `evaluation/` |
 | CI | `.github/workflows/ci.yml` |
 | Governance package | `docs/model_card.md`, `agent_card.md`, `risk_register.md`, `privacy_analysis.md`, `approval_design.md`, `deployment_monitoring_plan.md` |
@@ -64,3 +64,12 @@ The OpenAI planner is tested only against a fake model (`tests/test_openai_plann
 
 ## Rules
 Members' rows never leave their file; only model updates move. The coordinator uses `neutral_eval.csv` for evaluation only. No real data. Keys never in the repo: `grep -r "sk-" .` returns only the `sk-...` placeholder text in `agent/planner.py` and this README.
+## Seeded regression (red and green CI runs)
+To show the gold-set gate can fail, we removed `rank_drivers` from `allowed_tools`
+in `governance/agent_policy.json` on branch `seeded-regression-gold` (commit f323280).
+Unit tests still passed, but the evaluation gate failed: pass rate 0.85 against the
+0.90 threshold (q02, q04, q09 and q15 failed), adversarial 1.00 of 10.
+
+- Red run, gold-set gate (run #25): https://github.com/BrianPBANA/lakeshore-governed-agents/actions?query=branch%3Aseeded-regression-gold
+- Green run on main (run #24, commit eebaec2): https://github.com/BrianPBANA/lakeshore-governed-agents/actions?query=branch%3Amain
+- Earlier red run, caught by unit tests (run #4, removed `compare_members`, commit fbde5d1): https://github.com/BrianPBANA/lakeshore-governed-agents/actions?query=branch%3Aseeded-regression
