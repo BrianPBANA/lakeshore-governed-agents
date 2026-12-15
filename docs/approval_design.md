@@ -5,8 +5,8 @@ Source: `agent/tools.py` kinds, `governance/agent_policy.json` v1.4, `agent/loop
 ## Every tool, classified
 | Tool | Kind | Approval | Reason |
 |---|---|---|---|
-| summarize_member, segment_breakdown, trend_by_month, compare_month_over_month, top_segments_consortium_wide, model_card_facts | read | no | Aggregates only; cells under 10 rows suppressed |
-| compare_members, rank_drivers, feature_sign_by_member, explain_change, segment_driver, calibration_check, workload_forecast | analyze | no | Computation over aggregates; no record returned |
+| summarize_member, segment_breakdown, trend_by_month, compare_month_over_month, top_segments_consortium_wide, rate_by_age_band, model_card_facts | read | no | Aggregates only; cells under 10 rows suppressed |
+| compare_members, rank_drivers, feature_sign_by_member, explain_change, segment_driver, feature_sign_in_subgroup, calibration_check, calibration_in_subgroup, workload_forecast | analyze | no | Computation over aggregates; no record returned |
 | predict_record, rank_records_by_risk, what_if | model | no | Individual risk; allowed only for Lakeshore General (record-level scope); a prediction changes nothing |
 | recommend_action | analyze | no | A recommendation is analysis; it runs free and explains its rule |
 | flag_chart_for_pharmacist | write | no, logged | Reversible, low stakes, recorded in `actions_taken.jsonl` |

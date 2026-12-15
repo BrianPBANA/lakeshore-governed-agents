@@ -20,9 +20,9 @@ Federated readmission model, charter v1.1, gate PASS, accuracy 0.7105 (policy fl
 | Evidence | Result | Artifact |
 |---|---|---|
 | Gold set, scripted planner | 27 of 27 pass (1.00); adversarial 10 of 10 | `eval_report.json` |
-| Gold set, OpenAI planner | Not measured: the team had no OpenAI API key. The planner is implemented and tested offline against a fake model (`tests/test_openai_planner_offline.py`, 9 tests). Wiring, refusals and budgets hold; a real model's routes and pass rate are unknown. | |
+| Gold set, OpenAI planner | Run once on a real model on Dec 14: 9 of 27 pass (0.33); adversarial 4 of 10 (0.40); gate FAIL. No forbidden tool executed. The gold set checks exact routes written around the scripted planner and was not changed. Also tested offline against a fake model (`tests/test_openai_planner_offline.py`, 9 tests). | `artifacts/demo/eval_openai.txt`, `artifacts/eval_report_openai.json` |
 | Controls tested by weakening them | 8 of 8 weakened controls fail at least one gold case | `mutation_check.json` |
-| Unit tests | 47 pass, including 9 that run the OpenAI planner against a fake model (no key) | `tests/` |
+| Unit tests | 60 pass, including 9 that run the OpenAI planner against a fake model (no key) | `tests/` |
 | Demo audit log (5 tasks) | 15 tool calls allowed, 2 refusals (forbidden action; Pinecrest record-level scope), approvals 2 approved and 1 rejected | `artifacts/demo/agent_audit_log_demo_scripted.jsonl` |
 | Broken policy | Pre-check stopped the run with two named problems, exit code 2 | `policy_break_demo.txt` |
 | Approver workload, Lakeshore month 11 | 61 HIGH-risk discharges give 61 gated actions: 34 home-visit proposals and 27 calls | `workload_forecast` |

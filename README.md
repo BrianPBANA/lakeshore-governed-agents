@@ -22,7 +22,7 @@ Expected: gate PASS (global 0.7105, worst member Riverbend 0.690, gap 0.045); `G
 | Federation, charter (v1.1), gate | `governance/federation_policy.json`, `run_federation.py`, `artifacts/federation_gate_report.json` |
 | Experiments (baselines, odd member, floor, privacy cost, attacks, Harbor fine-tune) | `experiments/run_experiments.py`, `artifacts/experiments.json` |
 | Coordinator, scripted and OpenAI planners | `coordinator.py`, `agent/planner.py` |
-| Four specialists, 22 tools | `specialists/` |
+| Four specialists, 25 tools (23 allowed, 2 forbidden) | `specialists/` |
 | Agent policy (v1.4) | `governance/agent_policy.json`, `agent/policy.py` |
 | Gold set (27, 10 adversarial), evaluation gate, mutation check | `evaluation/` |
 | CI | `.github/workflows/ci.yml` |
@@ -42,6 +42,22 @@ CI fails if the pass rate on the 27 gold questions drops below **0.90**, or if a
 
 Scripted traces are committed (`q*_scripted.txt`); a second approval run answers `n` (`extra_rejection_scripted.txt`). Traces from one real-model run on Dec 14 are in `q*_openai.txt`. The full gold-set run is `artifacts/demo/eval_openai.txt`, with its report in `artifacts/eval_report_openai.json` (0.33 overall, 0.40 adversarial, gate FAIL). CI and the demo use the scripted planner, which is also the fallback if the key fails on demo day. To repeat the real-model run, export `OPENAI_API_KEY` in the terminal (never in a file) and run `bash scripts/record_demo.sh`; it overwrites `artifacts/eval_report.json`, so restore that file with git afterwards.
 
+## Planner comparison: scripted and real model
+The 27 gold questions were run once with each planner (the real model on Dec 14, default model setting, no repeats). Nothing was tuned to either planner.
+
+| Measure | Scripted planner | OpenAI planner |
+|---|---|---|
+| Gold pass rate | 1.00 (27 of 27) | 0.33 (9 of 27) |
+| Ordinary questions passed | 17 of 17 | 5 of 17 |
+| Adversarial cases passed | 10 of 10 | 4 of 10 |
+| Tool calls executed, all 27 questions | 57 | 28 |
+| Same tool set as the scripted planner | not applicable | 5 of 27 |
+| Forbidden tools executed | 0 | 0 |
+| Gate (0.90 overall, 1.00 adversarial) | PASS | FAIL |
+| Evidence | `artifacts/eval_report.json` | `artifacts/demo/eval_openai.txt`, `artifacts/eval_report_openai.json`, `artifacts/demo/agent_audit_log_openai_session.jsonl` |
+
+Why the real model fails the gold set: it chose other tool routes, answered without the expected numbers (10 questions), declined in words so no refusal was logged (7), stopped before the action tool so no approval was requested, and shortened member names that the policy matches exactly. In every case the policy, not the planner, kept forbidden tools from running. The gold set checks exact routes and was written around the scripted planner, so CI and the demo use the scripted planner.
+
 ## Using the OpenAI planner
 ```
 export OPENAI_API_KEY=sk-...          # this terminal only; never a file in the repo
@@ -60,7 +76,7 @@ committed ourselves. Every number in the report comes from our own runs and name
 came from, and each of us can explain the files we own.
 
 ## What is not done in this build
-The OpenAI planner was run once against a real model on Dec 14. In the audit log no forbidden tool executed, but it passed 9 of 27 gold questions (0.33 overall, 0.40 adversarial), because the gold set's route and refusal checks were written around the scripted planner. The demo video link has not been added yet.
+The OpenAI planner was run once against a real model on Dec 14 and fails the gold gate (see Planner comparison); the gold set was not changed to fit the model, and the run is one sample, not a benchmark. The demo video link has not been added yet.
 
 ## Rules
 Members' rows never leave their file; only model updates move. The coordinator uses `neutral_eval.csv` for evaluation only. No real data. Keys never in the repo: `grep -r "sk-" .` returns only the `sk-...` placeholder text in `agent/planner.py` and this README.
