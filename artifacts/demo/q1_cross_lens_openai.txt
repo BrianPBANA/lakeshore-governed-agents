@@ -1,0 +1,22 @@
+==============================================================================
+TASK 479251fb: Harbor's elderly patients who live alone look safer than elsewhere. Is that real, and should Harbor get its own model?
+==============================================================================
+planner: openai    policy: Lakeshore Consortium Analytics Agent Policy v1.4    approval mode: ask
+
+step 1  PLAN   feature_sign_in_subgroup(feature="lives_alone", min_age=65)
+        POLICY allowed: on allow list; call 1 of 12
+        RESULT {"feature": "lives_alone", "min_age": 65, "by_member": [{"member": "Lakeshore General", "rows": 1579, "corr...
+
+step 1  PLAN   model_card_facts()
+        POLICY allowed: on allow list; call 2 of 12
+        RESULT {"model_name": "Lakeshore Readmission Consortium (5 hospitals): readmitted_30d model, federated (FedAvg acr...
+
+FINAL
+------------------------------------------------------------------------------
+The analysis shows that for elderly patients (aged 65 and older) who live alone, Harbor has a negative correlation (-0.031) with readmission, which is significantly different from the positive correlations observed in other consortium members (average 0.104). This suggests that elderly patients living alone at Harbor may indeed be safer than those at other hospitals, indicating a potential lead for further investigation.
+
+Regarding the model, the current federated model has an overall accuracy of 71.05%, with Harbor's accuracy at 70%. While the model is functioning adequately, the significant difference in the relationship between living alone and readmission at Harbor suggests that a tailored model for Harbor could enhance predictive accuracy and better address the unique characteristics of its patient population.
+
+Next steps could involve further exploration of this finding and potentially developing a specific model for Harbor.
+
+audit: events for task 479251fb appended to artifacts/agent_audit_log.jsonl
